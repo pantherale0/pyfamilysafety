@@ -49,6 +49,14 @@ class Authenticator:
         """Check if the access token has expired."""
         return self.expires < (datetime.now()+timedelta(minutes=1))
 
+    async def close(self) -> None:
+        """Close the underlying HTTP session.
+
+        Safe to call more than once; a second call is a no-op.
+        """
+        if self.client_session is not None and not self.client_session.closed:
+            await self.client_session.close()
+
     @classmethod
     async def create(
         cls,

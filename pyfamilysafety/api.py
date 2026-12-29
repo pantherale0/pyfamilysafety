@@ -24,6 +24,10 @@ class FamilySafetyAPI:
         self._auth: Authenticator = auth
         self.pending_requests = []
 
+    async def close(self) -> None:
+        """Close the underlying HTTP session."""
+        await self._auth.close()
+
     async def send_request(self, endpoint: str, body: object=None, headers: dict=None, platform: str=None, **kwargs):
         """Sends a request to a given endpoint."""
         _LOGGER.debug("Sending request to %s", endpoint)
