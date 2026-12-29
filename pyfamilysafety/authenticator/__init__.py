@@ -161,3 +161,5 @@ class Authenticator:
                 self.expires = datetime.now() + timedelta(seconds=tokens["json"]["expires_in"])
                 self.refresh_token = tokens["json"]["refresh_token"]
                 self.user_id = tokens["json"]["user_id"]
+            else:
+                raise Unauthorized()
