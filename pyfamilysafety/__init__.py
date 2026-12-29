@@ -40,6 +40,14 @@ class FamilySafety:
         self.pending_requests = []
         self._pending_request_callbacks = []
 
+    async def close(self) -> None:
+        """Close the underlying HTTP session.
+
+        Call this when finished with the client, e.g. on integration
+        unload, to release the aiohttp session cleanly.
+        """
+        await self._api.close()
+
     def get_account(self, user_id: str) -> Account:
         """Return the account with the given member ID.
 
