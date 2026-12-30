@@ -244,4 +244,9 @@ class FamilySafetyAPI:
         :class:`~pyfamilysafety.schedule.DeviceLimitsSchedule` instead of
         calling this directly.
         """
-        return await self.send_request("update_schedule", USER_ID=user_id, body=body)
+        return await self.send_request(
+            "update_schedule",
+            USER_ID=user_id,
+            body=body,
+            platform=body["appliesTo"],  # sent as Plat-Info, which the API requires
+        )
